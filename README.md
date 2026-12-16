@@ -37,9 +37,10 @@ without a doc string, the trigger bits written more than once and the outputs wi
   the cut takes the same decision as with the AOD-level columns of the same events for 99.35 to 99.82% of the
   selected DSA muons, counted per muon on five 2024 signal files, a central TTALPto2Mu sample and 2024I, 2022F and
   2023D data; the signal reference is EXONanoAOD with its `nSegments` corrected (the central producer counts the DT
-  segments twice and the CSC segments not at all). On the 48 points of the 2024 signal grid with mean transverse decay
-  lengths of 0.3 and 3 cm (96,000 events) the agreement is 99.74 to 99.82% and the 4mu yield 0.2 to 0.3% lower
-  ([details](https://github.com/murtaza-safdari/SIDM/tree/b395462b/sidm/studies/run3_miniaod_ntuples/short_lxy)).
+  segments twice and the CSC segments not at all). On the 48 points of the signal grid with mean transverse decay lengths
+  of 0.3 and 3 cm, in 2024 and 2022EE (96,000 events each), the agreement is 99.74 to 99.82% and the 4mu yield 0.2 to
+  0.3% lower
+  ([details](https://github.com/murtaza-safdari/SIDM/tree/06a844dc/sidm/studies/run3_miniaod_ntuples/short_lxy)).
 - Generator particles with their production vertices.
 - The Fall17V2 electron identification, muon timing, the PF candidates of AK4 jets, and in `TrigObj` the L2 muons
   of the four trigger paths of the selection (bits 32 to 35). These were added after the closure of `validation/`,
@@ -89,14 +90,15 @@ The producer, the job maker, the CRAB task maker and the job scripts here are by
   veto and the MET-filter list of Run 3. `BeamSpot` has no x and y here, which only objects without a stored dxy
   would need.
 - At mean transverse decay lengths of 0.3 and 3 cm the rebuilt cut keeps slightly fewer of the DSA muons that are not
-  duplicates of a PF muon than the AOD-level cut: 0.68 +- 0.08 point, at most 0.96 +- 0.27 in one decay-length bin,
+  duplicates of a PF muon than the AOD-level cut: 0.66 +- 0.05 point, at most 0.92 +- 0.24 in one decay-length bin,
   where the test allowed 1.0. The cause was not studied.
-- Not compared with an AOD-level reference: the cross-cleaning of Summer22EE and Summer23BPix simulation.
+- Not compared with an AOD-level reference: the cross-cleaning of Summer23BPix simulation. Summer22EE was compared on
+  the 48 signal points with decay lengths of 0.3 and 3 cm only.
 - For the group: the Fall17V2 electron identification is a Run 2 training without Run 3 support from EGM; the Run 3
   trigger efficiency and b-tag working point are not measured.
 
 The study behind this, with its tests, the 2018 and 2022-23 checks, the alternatives that were tried and the full
-list of open points (its section 8), is on the fork at commit b395462b:
-<https://github.com/murtaza-safdari/SIDM/tree/b395462b/sidm/studies/run3_miniaod_ntuples>. The references in
+list of open points (its section 8), is on the fork at commit 06a844dc:
+<https://github.com/murtaza-safdari/SIDM/tree/06a844dc/sidm/studies/run3_miniaod_ntuples>. The references in
 these folders to the study README and to `frozen_test/`, `link_comparison/`, `probes/`, `s4/` and `y2018/` point
 there; `production/` in `s5/` is `sidm/studies/run3_signal_validation/v2_census/production/` of the same commit.
